@@ -1,0 +1,822 @@
+{
+  "manual:01.1": [
+    {
+      "file": "local.png",
+      "caption": "本地版本控制图解"
+    },
+    {
+      "file": "centralized.png",
+      "caption": "集中化的版本控制图解"
+    },
+    {
+      "file": "distributed.png",
+      "caption": "分布式版本控制图解"
+    }
+  ],
+  "manual:01.3": [
+    {
+      "file": "deltas.png",
+      "caption": "存储每个文件与初始版本的差异。"
+    },
+    {
+      "file": "snapshots.png",
+      "caption": "Git 存储项目随时间改变的快照。"
+    },
+    {
+      "file": "areas.png",
+      "caption": "工作区、暂存区以及 Git 目录。"
+    }
+  ],
+  "manual:01.5": [
+    {
+      "file": "git-osx-installer.png",
+      "caption": "Git macOS 安装程序。"
+    }
+  ],
+  "manual:02.2": [
+    {
+      "file": "lifecycle.png",
+      "caption": "Git 下文件生命周期图。"
+    }
+  ],
+  "manual:03.1": [
+    {
+      "file": "commit-and-tree.png",
+      "caption": "首次提交对象及其树结构。"
+    },
+    {
+      "file": "commits-and-parents.png",
+      "caption": "提交对象及其父对象。"
+    },
+    {
+      "file": "branch-and-history.png",
+      "caption": "分支及其提交历史。"
+    },
+    {
+      "file": "two-branches.png",
+      "caption": "两个指向相同提交历史的分支。"
+    },
+    {
+      "file": "head-to-master.png",
+      "caption": "HEAD 指向当前所在的分支。"
+    },
+    {
+      "file": "head-to-testing.png",
+      "caption": "HEAD 指向当前所在的分支。"
+    },
+    {
+      "file": "advance-testing.png",
+      "caption": "HEAD 分支随着提交操作自动向前移动。"
+    },
+    {
+      "file": "checkout-master.png",
+      "caption": "检出时 HEAD 随之移动。"
+    },
+    {
+      "file": "advance-master.png",
+      "caption": "项目分叉历史。"
+    }
+  ],
+  "manual:03.2": [
+    {
+      "file": "basic-branching-1.png",
+      "caption": "一个简单的提交历史。"
+    },
+    {
+      "file": "basic-branching-2.png",
+      "caption": "创建一个新分支指针。"
+    },
+    {
+      "file": "basic-branching-3.png",
+      "caption": "`iss53` 分支随着工作的进展向前推进。"
+    },
+    {
+      "file": "basic-branching-4.png",
+      "caption": "基于 `master` 分支的紧急问题分支（hotfix branch）。"
+    },
+    {
+      "file": "basic-branching-5.png",
+      "caption": "`master` 被快进到 `hotfix`。"
+    },
+    {
+      "file": "basic-branching-6.png",
+      "caption": "继续在 `iss53` 分支上的工作。"
+    },
+    {
+      "file": "basic-merging-1.png",
+      "caption": "一次典型合并中所用到的三个快照。"
+    },
+    {
+      "file": "basic-merging-2.png",
+      "caption": "一个合并提交。"
+    }
+  ],
+  "manual:03.4": [
+    {
+      "file": "lr-branches-1.png",
+      "caption": "趋于稳定分支的线性图。"
+    },
+    {
+      "file": "lr-branches-2.png",
+      "caption": "趋于稳定分支的工作流（“silo”）视图。"
+    },
+    {
+      "file": "topic-branches-1.png",
+      "caption": "拥有多个主题分支的提交历史。"
+    },
+    {
+      "file": "topic-branches-2.png",
+      "caption": "合并了 `dumbidea` 和 `iss91v2` 分支之后的提交历史。"
+    }
+  ],
+  "manual:03.5": [
+    {
+      "file": "remote-branches-1.png",
+      "caption": "克隆之后的服务器与本地仓库。"
+    },
+    {
+      "file": "remote-branches-2.png",
+      "caption": "本地与远程的工作可以分叉。"
+    },
+    {
+      "file": "remote-branches-3.png",
+      "caption": "`git fetch` 更新你的远程仓库引用。"
+    },
+    {
+      "file": "remote-branches-4.png",
+      "caption": "添加另一个远程仓库。"
+    },
+    {
+      "file": "remote-branches-5.png",
+      "caption": "远程跟踪分支 `teamone/master`。"
+    }
+  ],
+  "manual:03.6": [
+    {
+      "file": "basic-rebase-1.png",
+      "caption": "分叉的提交历史。"
+    },
+    {
+      "file": "basic-rebase-2.png",
+      "caption": "通过合并操作来整合分叉了的历史。"
+    },
+    {
+      "file": "basic-rebase-3.png",
+      "caption": "将 `C4` 中的修改变基到 `C3` 上。"
+    },
+    {
+      "file": "basic-rebase-4.png",
+      "caption": "`master` 分支的快进合并。"
+    },
+    {
+      "file": "interesting-rebase-1.png",
+      "caption": "从一个主题分支里再分出一个主题分支的提交历史。"
+    },
+    {
+      "file": "interesting-rebase-2.png",
+      "caption": "截取主题分支上的另一个主题分支，然后变基到其他分支。"
+    },
+    {
+      "file": "interesting-rebase-3.png",
+      "caption": "快进合并 `master` 分支，使之包含来自 `client` 分支的修改。"
+    },
+    {
+      "file": "interesting-rebase-4.png",
+      "caption": "将 `server` 中的修改变基到 `master` 上。"
+    },
+    {
+      "file": "interesting-rebase-5.png",
+      "caption": "最终的提交历史。"
+    },
+    {
+      "file": "perils-of-rebasing-1.png",
+      "caption": "克隆一个仓库，然后在它的基础上进行了一些开发。"
+    },
+    {
+      "file": "perils-of-rebasing-2.png",
+      "caption": "抓取别人的提交，合并到自己的开发分支。"
+    },
+    {
+      "file": "perils-of-rebasing-3.png",
+      "caption": "有人推送了经过变基的提交，并丢弃了你的本地开发所基于的一些提交。"
+    },
+    {
+      "file": "perils-of-rebasing-4.png",
+      "caption": "你将相同的内容又合并了一次，生成了一个新的提交。"
+    },
+    {
+      "file": "perils-of-rebasing-5.png",
+      "caption": "在一个被变基然后强制推送的分支上再次执行变基。"
+    }
+  ],
+  "manual:04.7": [
+    {
+      "file": "git-instaweb.png",
+      "caption": "GitWeb 的网页用户界面"
+    }
+  ],
+  "manual:04.8": [
+    {
+      "file": "bitnami.png",
+      "caption": "Bitnami GitLab 虚拟机登录界面。"
+    },
+    {
+      "file": "gitlab-menu.png",
+      "caption": "GitLab 主栏的 “Admin area” 图标。"
+    },
+    {
+      "file": "gitlab-users.png",
+      "caption": ".GitLab 用户管理界面。"
+    },
+    {
+      "file": "gitlab-groups.png",
+      "caption": "GitLab 组管理界面。"
+    }
+  ],
+  "manual:05.1": [
+    {
+      "file": "centralized_workflow.png",
+      "caption": "集中式工作流。"
+    },
+    {
+      "file": "integration-manager.png",
+      "caption": "集成管理者工作流。"
+    },
+    {
+      "file": "benevolent-dictator.png",
+      "caption": "主管与副主管工作流。"
+    }
+  ],
+  "manual:05.2": [
+    {
+      "file": "git-diff-check.png",
+      "caption": "`git diff --check` 的输出。"
+    },
+    {
+      "file": "small-team-1.png",
+      "caption": "John 的分叉历史。"
+    },
+    {
+      "file": "small-team-2.png",
+      "caption": "合并了 `origin/master` 之后 John 的仓库。"
+    },
+    {
+      "file": "small-team-3.png",
+      "caption": "推送到 `origin` 服务器后 John 的历史。"
+    },
+    {
+      "file": "small-team-4.png",
+      "caption": "Jessica 的主题分支。"
+    },
+    {
+      "file": "small-team-5.png",
+      "caption": "抓取 John 的改动后 Jessica 的历史。"
+    },
+    {
+      "file": "small-team-6.png",
+      "caption": "合并了 John 的改动后 Jessica 的历史。"
+    },
+    {
+      "file": "small-team-7.png",
+      "caption": "推送所有的改动回服务器后 Jessica 的历史。"
+    },
+    {
+      "file": "small-team-flow.png",
+      "caption": "一个简单的多人 Git 工作流程的通常事件顺序。"
+    },
+    {
+      "file": "managed-team-1.png",
+      "caption": "Jessica 的初始提交历史。"
+    },
+    {
+      "file": "managed-team-2.png",
+      "caption": "在一个主题分支提交后 Jessica 的历史。"
+    },
+    {
+      "file": "managed-team-3.png",
+      "caption": "合并了 Jessica 的两个主题分支后她的历史。"
+    },
+    {
+      "file": "managed-team-flow.png",
+      "caption": "这种管理团队工作流程的基本顺序。"
+    },
+    {
+      "file": "public-small-1.png",
+      "caption": "`featureB` 的初始提交历史。"
+    },
+    {
+      "file": "public-small-2.png",
+      "caption": "`featureA` 工作之后的提交历史。"
+    },
+    {
+      "file": "public-small-3.png",
+      "caption": "`featureBv2` 工作之后的提交历史。"
+    }
+  ],
+  "manual:05.3": [
+    {
+      "file": "merging-workflows-1.png",
+      "caption": "包含若干主题分支的提交历史。"
+    },
+    {
+      "file": "merging-workflows-2.png",
+      "caption": "合并主题分支之后。"
+    },
+    {
+      "file": "merging-workflows-3.png",
+      "caption": "合并主题分支前。"
+    },
+    {
+      "file": "merging-workflows-4.png",
+      "caption": "合并主题分支后。"
+    },
+    {
+      "file": "merging-workflows-5.png",
+      "caption": "一次发布之后。"
+    },
+    {
+      "file": "large-merges-1.png",
+      "caption": "管理复杂的一系列接收贡献的平行主题分支。"
+    },
+    {
+      "file": "large-merges-2.png",
+      "caption": "将贡献的主题分支并入长期整合分支。"
+    },
+    {
+      "file": "rebasing-1.png",
+      "caption": "拣选之前的示例历史。"
+    },
+    {
+      "file": "rebasing-2.png",
+      "caption": "拣选主题分支中的一个提交后的历史。"
+    }
+  ],
+  "manual:06.1": [
+    {
+      "file": "signup.png",
+      "caption": "GitHub 注册表单。"
+    },
+    {
+      "file": "account-settings.png",
+      "caption": "“Account settings”链接。"
+    },
+    {
+      "file": "ssh-keys.png",
+      "caption": "“SSH keys”链接。"
+    },
+    {
+      "file": "your-profile.png",
+      "caption": "“Profile”链接。"
+    },
+    {
+      "file": "avatar-crop.png",
+      "caption": "裁剪已上传的头像。"
+    },
+    {
+      "file": "email-settings.png",
+      "caption": "添加所有邮件地址。"
+    },
+    {
+      "file": "2fa-1.png",
+      "caption": "Security 标签页中的 2FA"
+    }
+  ],
+  "manual:06.2": [
+    {
+      "file": "forkbutton.png",
+      "caption": "“Fork”按钮."
+    },
+    {
+      "file": "blink-01-start.png",
+      "caption": "他想要做出贡献的项目"
+    },
+    {
+      "file": "blink-02-pr.png",
+      "caption": "拉取请求按钮"
+    },
+    {
+      "file": "blink-03-pull-request-open.png",
+      "caption": "拉取请求创建页面"
+    },
+    {
+      "file": "blink-04-pr-comment.png",
+      "caption": "拉取请求中对某一行的评论"
+    },
+    {
+      "file": "blink-04-email.png",
+      "caption": "电子邮件提醒"
+    },
+    {
+      "file": "blink-05-general-comment.png",
+      "caption": "拉取请求讨论页面"
+    },
+    {
+      "file": "blink-06-final.png",
+      "caption": "最终的拉取请求"
+    },
+    {
+      "file": "pr-01-fail.png",
+      "caption": "拉取请求合并失败"
+    },
+    {
+      "file": "pr-02-merge-fix.png",
+      "caption": "修复了的拉取请求"
+    },
+    {
+      "file": "mentions-01-syntax.png",
+      "caption": "拉取请求中的引用"
+    },
+    {
+      "file": "mentions-02-render.png",
+      "caption": "渲染后的拉取请求中的引用"
+    },
+    {
+      "file": "mentions-03-closed.png",
+      "caption": "拉取请求关闭"
+    },
+    {
+      "file": "markdown-01-example.png",
+      "caption": "Markdown 示例"
+    },
+    {
+      "file": "markdown-02-tasks.png",
+      "caption": "任务列表示例"
+    },
+    {
+      "file": "markdown-03-task-summary.png",
+      "caption": "任务列表示例"
+    },
+    {
+      "file": "markdown-04-fenced-code.png",
+      "caption": "渲染后的代码片段"
+    },
+    {
+      "file": "markdown-05-quote.png",
+      "caption": "渲染后的引用"
+    },
+    {
+      "file": "markdown-06-emoji-complete.png",
+      "caption": "表情符号自动完成器"
+    },
+    {
+      "file": "markdown-07-emoji.png",
+      "caption": "Emoji"
+    },
+    {
+      "file": "markdown-08-drag-drop.png",
+      "caption": "拖拽插入图片"
+    }
+  ],
+  "manual:06.3": [
+    {
+      "file": "newrepo.png",
+      "caption": "“Your repositories” 区域."
+    },
+    {
+      "file": "new-repo.png",
+      "caption": "“new repository” 下拉列表."
+    },
+    {
+      "file": "newrepoform.png",
+      "caption": "“new repository” 表单。"
+    },
+    {
+      "file": "reposettingslink.png",
+      "caption": "版本库设置链接."
+    },
+    {
+      "file": "collaborators.png",
+      "caption": "版本库合作者."
+    },
+    {
+      "file": "maint-01-email.png",
+      "caption": "合并请求的邮件通知"
+    },
+    {
+      "file": "maint-03-email-resp.png",
+      "caption": "邮件回复"
+    },
+    {
+      "file": "maint-02-merge.png",
+      "caption": "合并按钮"
+    },
+    {
+      "file": "maint-04-target.png",
+      "caption": "合并目标"
+    },
+    {
+      "file": "maint-05-mentions.png",
+      "caption": "提醒"
+    },
+    {
+      "file": "maint-06-unsubscribe.png",
+      "caption": "取消订阅"
+    },
+    {
+      "file": "maint-07-notifications.png",
+      "caption": "通知中心"
+    },
+    {
+      "file": "maint-08-notifications-page.png",
+      "caption": "通知中心"
+    },
+    {
+      "file": "maint-09-contrib.png",
+      "caption": "贡献注意事项"
+    },
+    {
+      "file": "maint-10-default-branch.png",
+      "caption": "默认分支"
+    },
+    {
+      "file": "maint-11-transfer.png",
+      "caption": "移交"
+    }
+  ],
+  "manual:06.4": [
+    {
+      "file": "neworg.png",
+      "caption": "“New organization”菜单项"
+    },
+    {
+      "file": "orgs-01-page.png",
+      "caption": "组织页面"
+    },
+    {
+      "file": "orgs-02-teams.png",
+      "caption": "团队页面"
+    },
+    {
+      "file": "orgs-03-audit.png",
+      "caption": "orgs 03 audit"
+    }
+  ],
+  "manual:06.5": [
+    {
+      "file": "scripting-01-services.png",
+      "caption": "服务与钩子"
+    },
+    {
+      "file": "scripting-02-email-service.png",
+      "caption": "电子邮件服务"
+    },
+    {
+      "file": "scripting-03-webhook.png",
+      "caption": "Web 钩子配置"
+    },
+    {
+      "file": "scripting-04-webhook-debug.png",
+      "caption": "Web 钩子调试信息"
+    },
+    {
+      "file": "scripting-05-access-token.png",
+      "caption": "访问令牌"
+    },
+    {
+      "file": "scripting-06-comment.png",
+      "caption": "API 评论"
+    },
+    {
+      "file": "scripting-07-status.png",
+      "caption": "提交状态"
+    }
+  ],
+  "manual:07.13": [
+    {
+      "file": "replace1.png",
+      "caption": "replace1"
+    },
+    {
+      "file": "replace2.png",
+      "caption": "replace2"
+    },
+    {
+      "file": "replace3.png",
+      "caption": "replace3"
+    },
+    {
+      "file": "replace4.png",
+      "caption": "replace4"
+    },
+    {
+      "file": "replace5.png",
+      "caption": "replace5"
+    }
+  ],
+  "manual:07.1": [
+    {
+      "file": "double-dot.png",
+      "caption": "区间选择的提交历史示例"
+    }
+  ],
+  "manual:07.7": [
+    {
+      "file": "reset-workflow.png",
+      "caption": "reset workflow"
+    },
+    {
+      "file": "reset-ex1.png",
+      "caption": "reset ex1"
+    },
+    {
+      "file": "reset-ex2.png",
+      "caption": "reset ex2"
+    },
+    {
+      "file": "reset-ex3.png",
+      "caption": "reset ex3"
+    },
+    {
+      "file": "reset-ex4.png",
+      "caption": "reset ex4"
+    },
+    {
+      "file": "reset-ex5.png",
+      "caption": "reset ex5"
+    },
+    {
+      "file": "reset-ex6.png",
+      "caption": "reset ex6"
+    },
+    {
+      "file": "reset-start.png",
+      "caption": "reset start"
+    },
+    {
+      "file": "reset-soft.png",
+      "caption": "reset soft"
+    },
+    {
+      "file": "reset-mixed.png",
+      "caption": "reset mixed"
+    },
+    {
+      "file": "reset-hard.png",
+      "caption": "reset hard"
+    },
+    {
+      "file": "reset-path1.png",
+      "caption": "reset path1"
+    },
+    {
+      "file": "reset-path2.png",
+      "caption": "reset path2"
+    },
+    {
+      "file": "reset-path3.png",
+      "caption": "reset path3"
+    },
+    {
+      "file": "reset-squash-r1.png",
+      "caption": "reset squash r1"
+    },
+    {
+      "file": "reset-squash-r2.png",
+      "caption": "reset squash r2"
+    },
+    {
+      "file": "reset-squash-r3.png",
+      "caption": "reset squash r3"
+    },
+    {
+      "file": "reset-checkout.png",
+      "caption": "reset checkout"
+    }
+  ],
+  "manual:07.8": [
+    {
+      "file": "undomerge-start.png",
+      "caption": "意外的合并提交"
+    },
+    {
+      "file": "undomerge-reset.png",
+      "caption": "在 `git reset --hard HEAD~` 之后的历史"
+    },
+    {
+      "file": "undomerge-revert.png",
+      "caption": "在 `git revert -m 1` 后的历史"
+    },
+    {
+      "file": "undomerge-revert2.png",
+      "caption": "含有坏掉合并的历史"
+    },
+    {
+      "file": "undomerge-revert3.png",
+      "caption": "在重新合并一个还原合并后的历史"
+    }
+  ],
+  "manual:07.9": [
+    {
+      "file": "rerere1.png",
+      "caption": "rerere1"
+    },
+    {
+      "file": "rerere2.png",
+      "caption": "rerere2"
+    },
+    {
+      "file": "rerere3.png",
+      "caption": "rerere3"
+    }
+  ],
+  "manual:08.1": [
+    {
+      "file": "p4merge.png",
+      "caption": "P4Merge."
+    }
+  ],
+  "manual:08.2": [
+    {
+      "file": "smudge.png",
+      "caption": "“smudge”过滤器会在文件被检出时触发。"
+    },
+    {
+      "file": "clean.png",
+      "caption": "“clean”过滤器会在文件被暂存时触发。"
+    }
+  ],
+  "manual:09.1": [
+    {
+      "file": "git-fusion-boot.png",
+      "caption": "Git Fusion 虚拟机启动屏幕。"
+    },
+    {
+      "file": "git-fusion-perforce-graph.png",
+      "caption": "Git 推送后的 Perforce 版本图。"
+    }
+  ],
+  "manual:10.2": [
+    {
+      "file": "data-model-1.png",
+      "caption": "简化版的 Git 数据模型。"
+    },
+    {
+      "file": "data-model-2.png",
+      "caption": "当前 Git 的数据内容结构。"
+    },
+    {
+      "file": "data-model-3.png",
+      "caption": "你的 Git 目录下所有可达的对象。"
+    }
+  ],
+  "manual:10.3": [
+    {
+      "file": "data-model-4.png",
+      "caption": "包含分支引用的 Git 目录对象。"
+    }
+  ],
+  "manual:A1": [
+    {
+      "file": "gitk.png",
+      "caption": "`gitk` 历史查看器。"
+    },
+    {
+      "file": "git-gui.png",
+      "caption": "`git-gui` 提交工具。"
+    },
+    {
+      "file": "github_mac.png",
+      "caption": "GitHub macOS 客户端。"
+    },
+    {
+      "file": "github_win.png",
+      "caption": "GitHub Windows 客户端。"
+    },
+    {
+      "file": "branch_widget_mac.png",
+      "caption": "macOS 上的“创建分支”按钮。"
+    },
+    {
+      "file": "branch_widget_win.png",
+      "caption": "在 Windows 上创建分支。"
+    }
+  ],
+  "manual:A1-3": [
+    {
+      "file": "jb.png",
+      "caption": "JetBrains IDEs 中的版本控制工具窗口。"
+    }
+  ],
+  "manual:A1-5": [
+    {
+      "file": "git-bash.png",
+      "caption": "自定义的 `bash` 提示符（`prompt`）."
+    }
+  ],
+  "manual:A1-6": [
+    {
+      "file": "zsh-prompt.png",
+      "caption": "自定义 `zsh` 提示符."
+    },
+    {
+      "file": "zsh-oh-my.png",
+      "caption": "一个 oh-my-zsh 主题的示例"
+    }
+  ],
+  "manual:A1-7": [
+    {
+      "file": "posh-git.png",
+      "caption": "附带了 posh-git 扩展包的 Powershell"
+    }
+  ]
+}
