@@ -1,0 +1,8 @@
+{
+  "name": "Git",
+  "name_zh": "Git 版本控制问答助手",
+  "repo": "git-for-windows/git",
+  "context": "Git is a distributed version control system used from the command line. Pro Git Chinese handbook documents core.autocrlf, .gitattributes text and eol attributes and the index/working-tree distinction. Historical reports come from the git-for-windows/git issue tracker. Compare the handbook definition with the reported environment before drawing a conclusion.",
+  "first": "我在 Windows 上 clone 了课程仓库，git status 一直显示几个 .py 文件被修改，可是 git diff 里一行差异都没有。同学说这是换行符造成的。我应该先核对哪些环境信息？",
+  "follow": "环境是 git version 2.51.0.windows.2，Windows 11，仓库根目录的 .gitattributes 写了 * text=auto eol=lf。git status 显示 M，git diff 为空，git add 之后也没有可提交的内容。请查手册里 text、eol 与 core.autocrlf 的说明，再找一条相似的历史报告，核对它的报告环境、维护者回复和当前状态。"
+}

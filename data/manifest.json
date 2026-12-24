@@ -1,0 +1,32 @@
+{
+  "project": "git",
+  "repository": "git-for-windows/git",
+  "handbook": "Pro Git 第二版中文版（git-scm.com/book/zh/v2）",
+  "snapshot_date": "2026-12-12",
+  "manuals": 102,
+  "issues": 473,
+  "detail_issues": [
+    1242,
+    2462,
+    2614,
+    3409,
+    4530,
+    5867,
+    6305,
+    6410
+  ],
+  "selection_query": "repo:git-for-windows/git is:issue (autocrlf | CRLF | \"detached HEAD\" | \"reset --hard\" | \"cherry-pick\" | \"rebase -i\" | submodule)",
+  "collection_notes": [
+    "章节正文来自 Pro Git 第二版中文版 102 篇 Markdown，保留章节来源链接。",
+    "Issue 取自 git-for-windows/git 公开缺陷库，按 8 组症状关键词（autocrlf、CRLF、detached HEAD、reset --hard、git restore、cherry-pick、rebase -i、submodule）检索，按创建时间取最新条目并去重。",
+    "剔除工单模板的占位行（安装选项回显、insert your response here 等）后，正文不少于 260 字符的保留全文；其余仅保留标题与环境摘要，并在 location 中注明。",
+    "每个 Issue 保留原帖链接、状态、创建日期、评论数与报告环境（git 版本、Windows 版本）。重点条目另存维护者回复摘录。"
+  ],
+  "license": "手册 CC BY-NC-SA 3.0；Issue 内容版权归原作者",
+  "sha256": {
+    "manuals.jsonl": "ec9aa3c8e69e4570c9cc9e17ff5f498fe183b5458eee9ca8c844370e75d144a5",
+    "issues.jsonl": "5c085aad4e0c1240b0d58b0db5aef9fb1bea3a93af302a608a2362d8eb4c9675",
+    "sample_ids.json": "ce85717f2229715d5b043e052aacd91e5afeb2f79d046d6a0272a0e8299afaf1"
+  },
+  "issues_with_body": 457
+}
