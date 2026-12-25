@@ -1,0 +1,25 @@
+{
+  "question": "我在 Windows 上 clone 了课程仓库，git status 一直显示几个 .py 文件被修改，可是 git diff 里一行差异都没有。同学说这是换行符造成的。我应该先核对哪些环境信息？",
+  "answer": "请补充以下关键信息：\n1. Git 版本（`git --version`）\n2. 操作系统具体版本（如 Windows 10/11，或 WSL）\n3. 仓库的 `.gitattributes` 文件内容（特别是关于 `*.py` 文件的设置）\n4. 当前工作目录中这些 `.py` 文件的实际换行符类型（CRLF 还是 LF）",
+  "finish_reason": "direct",
+  "rounds": 1,
+  "tool_calls_used": 0,
+  "trace": [],
+  "sources": {},
+  "citation_check": {
+    "used": [],
+    "unknown": [],
+    "has_evidence": false,
+    "has_verified_id": false
+  },
+  "dialogue": [
+    {
+      "role": "user",
+      "content": "我在 Windows 上 clone 了课程仓库，git status 一直显示几个 .py 文件被修改，可是 git diff 里一行差异都没有。同学说这是换行符造成的。我应该先核对哪些环境信息？"
+    },
+    {
+      "role": "assistant",
+      "content": "请补充以下关键信息：\n1. Git 版本（`git --version`）\n2. 操作系统具体版本（如 Windows 10/11，或 WSL）\n3. 仓库的 `.gitattributes` 文件内容（特别是关于 `*.py` 文件的设置）\n4. 当前工作目录中这些 `.py` 文件的实际换行符类型（CRLF 还是 LF）"
+    }
+  ]
+}

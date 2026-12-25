@@ -1,0 +1,131 @@
+{
+  "generated_at": "2026-12-24 21:46:18",
+  "query": "git status shows modified files, git diff empty, git add nothing to commit, phantom modification, .gitattributes text=auto eol=lf, Windows, CRLF",
+  "tool": "find_cases(query) -> 5 条候选；get_issue(issue_number) -> 详情",
+  "elapsed_ms": 45.4,
+  "candidates": [
+    {
+      "rank": 1,
+      "id": "issue:6410",
+      "issue_number": 6410,
+      "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+      "location": "git-for-windows/git / Issue #6410 / 报告正文",
+      "distance": 0.1256,
+      "source": "https://github.com/git-for-windows/git/issues/6410",
+      "reported_version": "2.42.0.windows.2",
+      "reported_os": "Windows 11 Pro (10.0.26200",
+      "state": "open",
+      "created": "2026-09-13",
+      "comments": 2,
+      "notes_count": 2
+    },
+    {
+      "rank": 2,
+      "id": "issue:1199",
+      "issue_number": 1199,
+      "title": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share",
+      "location": "git-for-windows/git / Issue #1199 / 报告正文",
+      "distance": 0.1453,
+      "source": "https://github.com/git-for-windows/git/issues/1199",
+      "reported_version": "2.13.0.windows.1",
+      "reported_os": null,
+      "state": "closed",
+      "created": "2017-06-07",
+      "comments": 2,
+      "notes_count": 0
+    },
+    {
+      "rank": 3,
+      "id": "issue:1437",
+      "issue_number": 1437,
+      "title": "`git status` reports (non-existent) modifications after `git stash push`",
+      "location": "git-for-windows/git / Issue #1437 / 报告正文",
+      "distance": 0.1464,
+      "source": "https://github.com/git-for-windows/git/issues/1437",
+      "reported_version": "2.16.0.windows.2",
+      "reported_os": null,
+      "state": "closed",
+      "created": "2018-01-20",
+      "comments": 4,
+      "notes_count": 0
+    },
+    {
+      "rank": 4,
+      "id": "issue:939",
+      "issue_number": 939,
+      "title": "Git status says that there are no changes after file rename",
+      "location": "git-for-windows/git / Issue #939 / 报告正文",
+      "distance": 0.1507,
+      "source": "https://github.com/git-for-windows/git/issues/939",
+      "reported_version": "2.10.1.windows.1",
+      "reported_os": null,
+      "state": "closed",
+      "created": "2016-11-03",
+      "comments": 4,
+      "notes_count": 0
+    },
+    {
+      "rank": 5,
+      "id": "issue:2344",
+      "issue_number": 2344,
+      "title": "Git does not notice my modified files",
+      "location": "git-for-windows/git / Issue #2344 / 报告正文",
+      "distance": 0.1525,
+      "source": "https://github.com/git-for-windows/git/issues/2344",
+      "reported_version": "2.23.0.windows.1",
+      "reported_os": null,
+      "state": "closed",
+      "created": "2019-10-02",
+      "comments": 6,
+      "notes_count": 0
+    }
+  ],
+  "top_issue": {
+    "issue_number": 6410,
+    "tool_return": {
+      "id": "issue:6410",
+      "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+      "source": "https://github.com/git-for-windows/git/issues/6410",
+      "location": "git-for-windows/git / Issue #6410 / 报告正文",
+      "excerpt": "- Git version: reproduced on git version 2.42.0.windows.2; the behavior is by design in read-cache.c and present in all current versions.\n- OS: Windows 11 Pro (10.0.26200), but the defect is in cross-platform core behavior — it affects any platform whenever a clean/smudge or EOL conversion is active (git-lfs users on Linux hit the same thing).\n- Options: repository uses .gitattributes with * text=auto eol=lf; no relevant non-default config.\n### Minimal reproduction\n\ngit init t && cd t\nprintf '* text eol=lf\\n' > .gitattributes\nprintf 'one\\ntwo\\nthree\\n' > file.txt\ngit add . && git commit -m init\n# A tool (javadoc, code generators, many Windows editors) rewrites the file\n# with CRLF but IDENTICAL content:\nsed -i 's/$/\\r/' file.txt\ngit status --short # -> M file.txt\ngit diff # -> empty; content is identical after the clean filter\ngit add file.txt # -> stages nothing (clean filter finds content identical)\ngit status --short # -> clean again, file still CRLF on disk\n### What happens and why",
+      "reported_version": "2.42.0.windows.2",
+      "reported_os": "Windows 11 Pro (10.0.26200",
+      "metadata": {
+        "state": "open",
+        "created": "2026-09-13",
+        "snapshot": "2026-12-12",
+        "comments": 2,
+        "labels": [],
+        "body_kept": true
+      },
+      "notes": [
+        {
+          "text": "@Curtis-Allen-Smith Thanks for a well-written report.\nA reproduction receipt and a in-deep analyzes.\n(Out of interest: Did some ai-tool help here ?)\nPlease allow some comments:\na) This is a generic Git-problem, flaw, bug, not-yet-implemented-feature,\n however we call it. It should be reported to the Git mailing list, I think.\n Feel free do so, otherwise I can help in a couple o",
+          "source": "https://github.com/git-for-windows/git/issues/6410#issuecomment-5676544683",
+          "author": "tboegi",
+          "created": "2026-09-15"
+        },
+        {
+          "text": "Adding an independent reproduction on a different version and OS, in case it helps.\nEnvironment:\n- git version 2.47.1.windows.1\n- Windows 10 22H2 (10.0.19045)\n- repository-local core.autocrlf=false; the only relevant configuration is .gitattributes with * text eol=lf\nCommands (PowerShell 5.1, file written through .NET so the bytes are exact):\ngit init t\ncd t\ngit config core.aut",
+          "source": "https://github.com/git-for-windows/git/issues/6410#issuecomment-6733797491",
+          "author": "hPKt3285",
+          "created": "2026-11-09"
+        }
+      ]
+    },
+    "raw_notes": [
+      {
+        "text": "@Curtis-Allen-Smith Thanks for a well-written report.\nA reproduction receipt and a in-deep analyzes.\n(Out of interest: Did some ai-tool help here ?)\nPlease allow some comments:\na) This is a generic Git-problem, flaw, bug, not-yet-implemented-feature,\n however we call it. It should be reported to the Git mailing list, I think.\n Feel free do so, otherwise I can help in a couple o",
+        "source": "https://github.com/git-for-windows/git/issues/6410#issuecomment-5676544683",
+        "author": "tboegi",
+        "created": "2026-09-15"
+      },
+      {
+        "text": "Adding an independent reproduction on a different version and OS, in case it helps.\nEnvironment:\n- git version 2.47.1.windows.1\n- Windows 10 22H2 (10.0.19045)\n- repository-local core.autocrlf=false; the only relevant configuration is .gitattributes with * text eol=lf\nCommands (PowerShell 5.1, file written through .NET so the bytes are exact):\ngit init t\ncd t\ngit config core.aut",
+        "source": "https://github.com/git-for-windows/git/issues/6410#issuecomment-6733797491",
+        "author": "hPKt3285",
+        "created": "2026-11-09"
+      }
+    ]
+  }
+}

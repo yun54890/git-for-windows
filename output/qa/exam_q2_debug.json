@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-24 21:51:24",
+  "documents": 575,
+  "chunks": 1574,
+  "chunk_size": 1000,
+  "chunk_overlap": 180,
+  "embedding_dim": 512,
+  "sample_chunk": {
+    "id": "manual:08.2#0001",
+    "metadata": {
+      "record_id": "manual:08.2",
+      "kind": "manual",
+      "title": "8.2 自定义 Git - Git 属性",
+      "source": "https://git-scm.com/book/zh/v2/%e8%87%aa%e5%ae%9a%e4%b9%89-Git-Git-%e5%b1%9e%e6%80%a7",
+      "location": "Pro Git 中文版 / 8.2 自定义 Git - Git 属性",
+      "start_index": 0,
+      "chunk_index": 1
+    },
+    "text": "8.2 自定义 Git - Git 属性\n## Git 属性\n\n你也可以针对特定的路径配置某些设置项，这样 Git 就只对特定的子目录或子文件集运用它们。这些基于路径的设置项被称为 Git 属性，可以在你的目录下的 `.gitattributes` 文件内进行设置（通常是你的项目的根目录）。如果不想让这些属性文件与其它文件一同提交，你也可以在 `.git/info/attributes` 文件中进行设置。\n\n通过使用属性，你可以对项目中的文件或目录单独定义不同的合并策略，让 Git 知道怎样比较非文本文件，或者让 Git 在提交或检出前过滤内容。在本节，你将学习到一些能在自己的项目中用到的属性，并看到几个实际的例子。\n\n### 二进制文件\n\n你可以用 Git 属性让 Git 知道哪些是二进制文件（以防它没有识别出来），并指示其如何处理这些文件。例如，一些文本文件是由机器产生的，没有办法进行比较，但是一些二进制文件可以比较。你将了解到怎样让 Git 区分这些文件。\n\n#### 识别二进制文件\n\n有些文件表面上是文本文件，实质上应被作为二进制文件处理。例如，macOS 平台上的 Xcode 项目会包含一个以 `.pbxproj` 结尾的文件， 它通常是一个记录项目构建配置等信息的 JSON（纯文本 Javascript 数据类型）数据集，由 IDE 写入磁盘。虽然技术上看它是由 UTF"
+  },
+  "query": "Windows 上 .gitattributes 写了 * text=auto eol=lf，git status 显示文件被修改，git diff 为空，换行符",
+  "candidate_k": 45,
+  "top_k": 5,
+  "elapsed_ms": 19.0,
+  "hits": [
+    {
+      "record_id": "manual:08.2",
+      "chunk_id": "manual:08.2#0007",
+      "kind": "manual",
+      "title": "8.2 自定义 Git - Git 属性",
+      "source": "https://git-scm.com/book/zh/v2/%e8%87%aa%e5%ae%9a%e4%b9%89-Git-Git-%e5%b1%9e%e6%80%a7",
+      "location": "Pro Git 中文版 / 8.2 自定义 Git - Git 属性",
+      "distance": 0.1865,
+      "excerpt": "8.2 自定义 Git - Git 属性\nGit 成功地挑出了我们添加的那句话“Testing: 1, 2, 3.”，一字不差。还算不上完美——格式上的变动显示不出来——但已经足够了。\n\n你还能用这个方法比较图像文件。其中一个办法是，在比较时对图像文件运用一个过滤器，提炼出 EXIF 信息——这是在大部分图像格式中都有记录的一种元数据。如果你下载并安装了 `exiftool` 程序，可以利用它将图像转换为关于元数据的文本信息，这样比较时至少能以文本的形式显示发生过的变动： 将以下内容放到你的 `.gitattributes` 文件中：\n\n```ini\n*.png diff=exif\n```\n\n配置 Git 以使用此工具：\n\n```console\n$ git config diff.exif.textconv exiftool\n```\n\n如果在项目中替换了一个图像文件，运行 `git dif"
+    },
+    {
+      "record_id": "manual:02.2",
+      "chunk_id": "manual:02.2#0005",
+      "kind": "manual",
+      "title": "2.2 Git 基础 - 记录每次更新到仓库",
+      "source": "https://git-scm.com/book/zh/v2/Git-%e5%9f%ba%e7%a1%80-%e8%ae%b0%e5%bd%95%e6%af%8f%e6%ac%a1%e6%9b%b4%e6%96%b0%e5%88%b0%e4%bb%93%e5%ba%93",
+      "location": "Pro Git 中文版 / 2.2 Git 基础 - 记录每次更新到仓库",
+      "distance": 0.1987,
+      "excerpt": "2.2 Git 基础 - 记录每次更新到仓库\nnew file:   README\n    modified:   CONTRIBUTING.md\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git checkout -- <file>...\" to discard changes in working directory)\n\n    modified:   CONTRIBUTING.md\n```\n\n怎么回事？ 现在 `CONTRIBUTING.md` 文件同时出现在暂存区和非暂存区。这怎么可能呢？ 好吧，实际上 Git 只不过暂存了你运行 `git add` 命令时的版本。如果你现在提交，`CONTRIBUTING.md` 的版本是"
+    },
+    {
+      "record_id": "issue:1199",
+      "chunk_id": "issue:1199#0002",
+      "kind": "issue",
+      "title": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share",
+      "source": "https://github.com/git-for-windows/git/issues/1199",
+      "location": "git-for-windows/git / Issue #1199 / 报告正文",
+      "distance": 0.2195,
+      "excerpt": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share\nGit Bash.\n [Minimal, Complete, and Verifiable example](http://stackoverflow.com/help/mcve)\n this will help us understand the issue.\n# On Linux box:\n$ git clone git@git.local:dev/dev-scripts.git \n$ cd dev-scripts \n$ git branch -l\n* master \n$ git branch br_test \n$ git checkout br_test\nSwitched to bran"
+    },
+    {
+      "record_id": "manual:02.4",
+      "chunk_id": "manual:02.4#0002",
+      "kind": "manual",
+      "title": "2.4 Git 基础 - 撤消操作",
+      "source": "https://git-scm.com/book/zh/v2/Git-%e5%9f%ba%e7%a1%80-%e6%92%a4%e6%b6%88%e6%93%8d%e4%bd%9c",
+      "location": "Pro Git 中文版 / 2.4 Git 基础 - 撤消操作",
+      "distance": 0.2196,
+      "excerpt": "2.4 Git 基础 - 撤消操作\n```console\n$ git add *\n$ git status\nOn branch master\nChanges to be committed:\n  (use \"git reset HEAD <file>...\" to unstage)\n\n    renamed:    README.md -> README\n    modified:   CONTRIBUTING.md\n```\n\n在 “Changes to be committed” 文字正下方，提示使用 `git reset HEAD <file>…​` 来取消暂存。所以，我们可以这样来取消暂存 `CONTRIBUTING.md` 文件：\n\n```console\n$ git reset HEAD CONTRIBUTING.md\nUnstaged changes after reset:\nM"
+    },
+    {
+      "record_id": "issue:3409",
+      "chunk_id": "issue:3409#0001",
+      "kind": "issue",
+      "title": "Git apply can convert LF file into CRLF when .gitattributes file is a part of a patch",
+      "source": "https://github.com/git-for-windows/git/issues/3409",
+      "location": "git-for-windows/git / Issue #3409 / 报告正文",
+      "distance": 0.2212,
+      "excerpt": "Git apply can convert LF file into CRLF when .gitattributes file is a part of a patch\n$ git --version --build-options\ngit version 2.33.0.windows.2\ncpu: x86_64\nbuilt from commit: 8735530946cced809cc6cc4c2ca3b078cdb3dfc8\nsizeof-long: 4\nsizeof-size_t: 8\nshell-path: /bin/sh\nfeature: fsmonitor--daemon\n$ cmd.exe /c ver\nMicrosoft Windows [Version 10.0.17763.1]\n defaults?\n to the issue you're seeing?"
+    }
+  ]
+}

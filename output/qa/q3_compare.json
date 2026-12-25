@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "generated_at": "2026-12-24 22:07:46",
+    "collection": "git_corpus",
+    "chunks_in_store": 1574,
+    "chunk_size": 1000,
+    "chunk_overlap": 180,
+    "embedding_model": "models\\bge-small-zh-v1.5",
+    "vector_store_dir": "chroma_db",
+    "top_k": 5,
+    "candidate_k": 45,
+    "warmup_ms": 10.9,
+    "questions": 14
+  },
+  "summary": {
+    "baseline": {
+      "label": "原问向量检索（top5，不按 kind 过滤、不去重）",
+      "params": {
+        "kind_filter": false,
+        "dedupe": false,
+        "candidate_k": 5
+      },
+      "questions": 14,
+      "hit_at_5": 8,
+      "hit_at_5_rate": 0.5714,
+      "all_evidence_at_5": 7,
+      "avg_ms": 12.1,
+      "max_ms": 15.4
+    },
+    "improved": {
+      "label": "改进策略（按题面 kind 过滤 + 候选 45 + 按 record_id 去重）",
+      "params": {
+        "kind_filter": true,
+        "dedupe": true,
+        "candidate_k": 45
+      },
+      "questions": 14,
+      "hit_at_5": 11,
+      "hit_at_5_rate": 0.7857,
+      "all_evidence_at_5": 10,
+      "avg_ms": 18.0,
+      "max_ms": 37.0
+    }
+  },
+  "rows": [
+    {
+      "id": "G01",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:08.1",
+        "manual:08.1",
+        "manual:03.6",
+        "manual:07.1",
+        "manual:07.5"
+      ],
+      "improved_top5": [
+        "manual:08.1",
+        "manual:03.6",
+        "manual:07.1",
+        "manual:07.5",
+        "manual:05.2"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "issue:5130",
+        "issue:5867",
+        "issue:5867",
+        "manual:08.1",
+        "manual:08.1"
+      ],
+      "improved_top5": [
+        "manual:08.1",
+        "manual:07.5",
+        "manual:02.2",
+        "manual:07.8",
+        "manual:09.1"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "manual",
+      "change": "miss→hit",
+      "baseline_top5": [
+        "manual:02.2",
+        "manual:02.2",
+        "manual:07.2",
+        "manual:07.2",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "manual:02.2",
+        "manual:07.2",
+        "manual:02.4",
+        "manual:A3-5",
+        "manual:07.7"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:07.7",
+        "manual:07.7",
+        "manual:07.7",
+        "manual:02.4",
+        "manual:02.4"
+      ],
+      "improved_top5": [
+        "manual:07.7",
+        "manual:02.4",
+        "manual:09.1",
+        "manual:09.2",
+        "manual:02.2"
+      ]
+    },
+    {
+      "id": "G05",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6"
+      ],
+      "improved_top5": [
+        "manual:03.6",
+        "manual:A3-10",
+        "manual:07.6",
+        "manual:07.8",
+        "manual:A3-6"
+      ]
+    },
+    {
+      "id": "G06",
+      "kind": "manual",
+      "change": "保持未命中",
+      "baseline_top5": [
+        "manual:07.7",
+        "manual:02.6",
+        "manual:07.8",
+        "manual:06.5",
+        "manual:06.3"
+      ],
+      "improved_top5": [
+        "manual:07.7",
+        "manual:02.6",
+        "manual:07.8",
+        "manual:06.5",
+        "manual:06.3"
+      ]
+    },
+    {
+      "id": "G07",
+      "kind": "manual",
+      "change": "保持未命中",
+      "baseline_top5": [
+        "manual:03.2",
+        "manual:10.7",
+        "manual:07.13",
+        "manual:A3-10",
+        "manual:03.6"
+      ],
+      "improved_top5": [
+        "manual:03.2",
+        "manual:10.7",
+        "manual:07.13",
+        "manual:A3-10",
+        "manual:03.6"
+      ]
+    },
+    {
+      "id": "G08",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11"
+      ],
+      "improved_top5": [
+        "manual:07.11",
+        "manual:07.8",
+        "manual:02.2",
+        "manual:10.2",
+        "manual:A3-4"
+      ]
+    },
+    {
+      "id": "G09",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:10.3",
+        "manual:02.6",
+        "manual:05.3",
+        "manual:02.6",
+        "manual:A3-6"
+      ],
+      "improved_top5": [
+        "manual:10.3",
+        "manual:02.6",
+        "manual:05.3",
+        "manual:A3-6",
+        "manual:09.1"
+      ]
+    },
+    {
+      "id": "G10",
+      "kind": "manual",
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:08.2",
+        "manual:02.2",
+        "manual:08.2",
+        "manual:08.1",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "manual:08.2",
+        "manual:02.2",
+        "manual:08.1",
+        "manual:09.1",
+        "manual:10.7"
+      ]
+    },
+    {
+      "id": "G11",
+      "kind": "issue",
+      "change": "miss→hit",
+      "baseline_top5": [
+        "manual:02.2",
+        "manual:06.3",
+        "manual:09.1",
+        "manual:02.2",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "issue:1437",
+        "issue:4404",
+        "issue:6410",
+        "issue:2197",
+        "issue:4530"
+      ]
+    },
+    {
+      "id": "G12",
+      "kind": "issue",
+      "change": "保持未命中",
+      "baseline_top5": [
+        "issue:1242",
+        "manual:03.1",
+        "manual:06.2",
+        "manual:03.1",
+        "manual:03.2"
+      ],
+      "improved_top5": [
+        "issue:1242",
+        "issue:4530",
+        "issue:418",
+        "issue:2038",
+        "issue:4744"
+      ]
+    },
+    {
+      "id": "G13",
+      "kind": "issue",
+      "change": "miss→hit",
+      "baseline_top5": [
+        "issue:1993",
+        "issue:2038",
+        "issue:2760",
+        "manual:A3-5",
+        "manual:07.8"
+      ],
+      "improved_top5": [
+        "issue:1993",
+        "issue:2038",
+        "issue:2760",
+        "issue:4530",
+        "issue:3559"
+      ]
+    },
+    {
+      "id": "G14",
+      "kind": "issue",
+      "change": "保持命中",
+      "baseline_top5": [
+        "issue:418",
+        "issue:2197",
+        "issue:2197",
+        "issue:2038",
+        "issue:1993"
+      ],
+      "improved_top5": [
+        "issue:418",
+        "issue:2197",
+        "issue:2038",
+        "issue:1993",
+        "issue:2760"
+      ]
+    }
+  ]
+}

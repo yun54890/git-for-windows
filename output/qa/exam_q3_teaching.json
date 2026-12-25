@@ -1,0 +1,422 @@
+{
+  "generated_at": "2026-12-25 17:38:50",
+  "find_cases_query": "git status shows modified files, git diff empty, git add nothing to commit, phantom modification, .gitattributes text=auto eol=lf, Windows, CRLF",
+  "candidates": [
+    {
+      "id": "issue:6410",
+      "issue_number": 6410,
+      "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+      "location": "git-for-windows/git / Issue #6410 / 报告正文",
+      "distance": 0.1256
+    },
+    {
+      "id": "issue:1199",
+      "issue_number": 1199,
+      "title": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share",
+      "location": "git-for-windows/git / Issue #1199 / 报告正文",
+      "distance": 0.1453
+    },
+    {
+      "id": "issue:1437",
+      "issue_number": 1437,
+      "title": "`git status` reports (non-existent) modifications after `git stash push`",
+      "location": "git-for-windows/git / Issue #1437 / 报告正文",
+      "distance": 0.1464
+    },
+    {
+      "id": "issue:939",
+      "issue_number": 939,
+      "title": "Git status says that there are no changes after file rename",
+      "location": "git-for-windows/git / Issue #939 / 报告正文",
+      "distance": 0.1507
+    },
+    {
+      "id": "issue:2344",
+      "issue_number": 2344,
+      "title": "Git does not notice my modified files",
+      "location": "git-for-windows/git / Issue #2344 / 报告正文",
+      "distance": 0.1525
+    }
+  ],
+  "top_issue": {
+    "issue_number": 6410,
+    "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+    "source": "https://github.com/git-for-windows/git/issues/6410",
+    "reported_version": "2.42.0.windows.2",
+    "reported_os": "Windows 11 Pro (10.0.26200",
+    "state": "open",
+    "notes_count": 2
+  },
+  "compare_summary": {
+    "baseline": {
+      "label": "原问向量检索（top5，不按 kind 过滤、不去重）",
+      "params": {
+        "kind_filter": false,
+        "dedupe": false,
+        "candidate_k": 5
+      },
+      "questions": 14,
+      "hit_at_5": 9,
+      "hit_at_5_rate": 0.6429,
+      "all_evidence_at_5": 8,
+      "avg_ms": 10.0,
+      "max_ms": 13.0
+    },
+    "improved": {
+      "label": "改进策略（按题面 kind 过滤 + 候选 45 + 按 record_id 去重）",
+      "params": {
+        "kind_filter": true,
+        "dedupe": true,
+        "candidate_k": 45
+      },
+      "questions": 14,
+      "hit_at_5": 11,
+      "hit_at_5_rate": 0.7857,
+      "all_evidence_at_5": 10,
+      "avg_ms": 13.0,
+      "max_ms": 16.2
+    }
+  },
+  "compare_rows": [
+    {
+      "id": "G01",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:08.1"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:08.1",
+        "manual:08.1",
+        "manual:03.6",
+        "manual:07.1",
+        "manual:07.5"
+      ],
+      "improved_top5": [
+        "manual:08.1",
+        "manual:03.6",
+        "manual:07.1",
+        "manual:07.5",
+        "manual:05.2"
+      ]
+    },
+    {
+      "id": "G02",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:08.1"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "issue:5130",
+        "issue:5867",
+        "issue:5867",
+        "manual:08.1",
+        "manual:08.1"
+      ],
+      "improved_top5": [
+        "manual:08.1",
+        "manual:07.5",
+        "manual:02.2",
+        "manual:07.8",
+        "manual:09.1"
+      ]
+    },
+    {
+      "id": "G03",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:02.4"
+        ]
+      ],
+      "change": "miss→hit",
+      "baseline_top5": [
+        "manual:02.2",
+        "manual:02.2",
+        "manual:07.2",
+        "manual:07.2",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "manual:02.2",
+        "manual:07.2",
+        "manual:02.4",
+        "manual:A3-5",
+        "manual:07.7"
+      ]
+    },
+    {
+      "id": "G04",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:07.7",
+          "manual:02.4"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:07.7",
+        "manual:07.7",
+        "manual:07.7",
+        "manual:02.4",
+        "manual:02.4"
+      ],
+      "improved_top5": [
+        "manual:07.7",
+        "manual:02.4",
+        "manual:09.1",
+        "manual:09.2",
+        "manual:02.2"
+      ]
+    },
+    {
+      "id": "G05",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:03.6"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6",
+        "manual:03.6"
+      ],
+      "improved_top5": [
+        "manual:03.6",
+        "manual:A3-10",
+        "manual:07.6",
+        "manual:07.8",
+        "manual:A3-6"
+      ]
+    },
+    {
+      "id": "G06",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:03.1"
+        ]
+      ],
+      "change": "保持未命中",
+      "baseline_top5": [
+        "manual:07.7",
+        "manual:02.6",
+        "manual:07.8",
+        "manual:06.5",
+        "manual:06.3"
+      ],
+      "improved_top5": [
+        "manual:07.7",
+        "manual:02.6",
+        "manual:07.8",
+        "manual:06.5",
+        "manual:06.3"
+      ]
+    },
+    {
+      "id": "G07",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:07.3"
+        ]
+      ],
+      "change": "保持未命中",
+      "baseline_top5": [
+        "manual:03.2",
+        "manual:10.7",
+        "manual:07.13",
+        "manual:A3-10",
+        "manual:03.6"
+      ],
+      "improved_top5": [
+        "manual:03.2",
+        "manual:10.7",
+        "manual:07.13",
+        "manual:A3-10",
+        "manual:03.6"
+      ]
+    },
+    {
+      "id": "G08",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:07.11"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11",
+        "manual:07.11"
+      ],
+      "improved_top5": [
+        "manual:07.11",
+        "manual:07.8",
+        "manual:02.2",
+        "manual:10.2",
+        "manual:A3-4"
+      ]
+    },
+    {
+      "id": "G09",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:02.6"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:10.3",
+        "manual:02.6",
+        "manual:05.3",
+        "manual:02.6",
+        "manual:A3-6"
+      ],
+      "improved_top5": [
+        "manual:10.3",
+        "manual:02.6",
+        "manual:05.3",
+        "manual:A3-6",
+        "manual:09.1"
+      ]
+    },
+    {
+      "id": "G10",
+      "kind": "manual",
+      "evidence_groups": [
+        [
+          "manual:02.2"
+        ],
+        [
+          "issue:6410"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "manual:08.2",
+        "manual:02.2",
+        "manual:08.2",
+        "manual:08.1",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "manual:08.2",
+        "manual:02.2",
+        "manual:08.1",
+        "manual:09.1",
+        "manual:10.7"
+      ]
+    },
+    {
+      "id": "G11",
+      "kind": "issue",
+      "evidence_groups": [
+        [
+          "issue:6410"
+        ]
+      ],
+      "change": "miss→hit",
+      "baseline_top5": [
+        "manual:02.2",
+        "manual:06.3",
+        "manual:09.1",
+        "manual:02.2",
+        "manual:02.2"
+      ],
+      "improved_top5": [
+        "issue:1437",
+        "issue:4404",
+        "issue:6410",
+        "issue:2197",
+        "issue:4530"
+      ]
+    },
+    {
+      "id": "G12",
+      "kind": "issue",
+      "evidence_groups": [
+        [
+          "issue:2462"
+        ]
+      ],
+      "change": "保持未命中",
+      "baseline_top5": [
+        "issue:1242",
+        "manual:03.1",
+        "manual:06.2",
+        "manual:03.1",
+        "manual:03.2"
+      ],
+      "improved_top5": [
+        "issue:1242",
+        "issue:4530",
+        "issue:418",
+        "issue:2038",
+        "issue:4744"
+      ]
+    },
+    {
+      "id": "G13",
+      "kind": "issue",
+      "evidence_groups": [
+        [
+          "issue:4530"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "issue:1993",
+        "issue:2038",
+        "issue:2760",
+        "issue:4530",
+        "manual:A3-5"
+      ],
+      "improved_top5": [
+        "issue:1993",
+        "issue:2038",
+        "issue:2760",
+        "issue:4530",
+        "issue:3559"
+      ]
+    },
+    {
+      "id": "G14",
+      "kind": "issue",
+      "evidence_groups": [
+        [
+          "issue:2197"
+        ]
+      ],
+      "change": "保持命中",
+      "baseline_top5": [
+        "issue:418",
+        "issue:2197",
+        "issue:2197",
+        "issue:2038",
+        "issue:1993"
+      ],
+      "improved_top5": [
+        "issue:418",
+        "issue:2197",
+        "issue:2038",
+        "issue:1993",
+        "issue:2760"
+      ]
+    }
+  ]
+}

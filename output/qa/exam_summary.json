@@ -1,0 +1,500 @@
+{
+  "generated_at": "2026-12-24 22:01:14",
+  "model": {
+    "api_base": "http://127.0.0.1:8081/v1",
+    "model": "qwen3.5:9b",
+    "params": {
+      "temperature": 0,
+      "timeout": 300,
+      "reasoning_effort": "none"
+    },
+    "probe": "Git 中 core.autocrlf 有什么作用？",
+    "reply": "在 Git 中，`core.autocrlf` 是一个用于处理**行尾字符（Line Ending）**配置的关键设置。它的主要作用是自动转换文件中的换行符格式，以解决不同操作系统之间的兼容性问题。\n\n### 核心背景：为什么需要它？\n不同的操作系统使用不同的换行符标准：\n- **Windows**: 使用 `CRLF` (`\\r\\n`)\n- **Unix/Linux/macOS**: 使用 `LF` (`\\n`)\n\nGit 默认存储文件时使用 `LF`。如果开发者在 Windows 上编辑文件（编辑器可能生成 CRLF），而仓库在 Linux 服务器上，直接提交会导致 Git 认为所有文件都发生了修改（因为行尾字符变了），从而产生大量无意义的冲突或误报。`core.autocrlf` 就是为了解决这个“存储格式”与“工作区格式”的转换问题。\n\n### 三种主要配置值及其作用\n\n#### 1. `true` (默认用于 Windows)\n- **行为**：在**提交（commit）**时，将工作目录中的 `CRLF` 转换为 `LF`；在**检出（checkout）**时，将仓库中的 `LF` 转换回 `CRLF`。\n- **适用场景**：**Windows 用户**。\n- **效果**：确保你在 Windows 上看到的文件是 CRLF（符合 Windows 习惯），但提交到 Git 仓库的是统一的 LF。\n\n#### 2. `false` (默认用于 Unix/Linux/macOS)\n- **行为**：**不进行任何自动转换**。Git 完全信任工作目录中的文件状态。\n- **适用场景**：**Unix/Linux/macOS 用户**，或者你希望手动控制行尾格式（例如使用 `.gitattributes` 统一管理）。\n- **效果**：提交什么就是什么，检出什么就是什么。如果编辑器生成了 CRLF，Git 会直接提交 CRLF。\n\n#### 3. `input` (推荐用于跨平台协作)\n- **行为**：仅在**检出（checkout）**时进行转换；在**提交（commit）**时不进行转换。\n    - 检出时：将仓库中的 `LF` 转换为本地系统的换行符（Windows 变 CRLF，Linux 变 LF）。\n    - 提交时：保持工作目录中的格式不变直接提交。\n- **适用场景**：**跨平台团队**或**混合环境**。\n- **效果**：这是目前最推荐的设置之一。它允许你在 Windows 上编辑文件（带 CRLF），Git 会将其转换为 LF 提交；而在 Linux 上，Git 会将仓库的 LF 转换为你本地的 LF。关键在于配合 `.gitattributes` 使用，可以确保所有人在同一套逻辑下工作。\n\n### 最佳实践建议\n\n在现代 Git 工作流中，单纯依赖 `core.autocrlf` 往往不够灵活，通常结合 **`.gitattributes`** 文件一起使用：\n\n1.  **设置全局或本地配置**：\n    ```bash\n    # Windows 用户\n    git config --global core.autocrlf true\n    \n    # Linux/Mac 用户\n    git config --global core.autocrlf input\n    ```\n\n2.  **创建 `.gitattributes` 文件**（放在项目根目录）：\n    ```text\n    * text=auto\n    *.txt text eol=crlf\n    *.sh text eol=lf\n    ```\n    - `text=auto`：告诉 Git 哪些文件是文本文件，需要处理行尾。\n    - `eol=crlf` / `eol=lf`：指定特定文件的行尾格式。\n\n3.  **工作流程**：\n    - 当 `core.autocrlf` 设置为 `true` 或 `input` 时，Git 会根据 `.gitattributes` 的规则自动转换行尾。\n    - 这样无论团队成员在什么操作系统上，只要遵循 `.gitattributes` 的规定，就能保证仓库中存储的是统一格式（通常是 LF），而本地工作区显示的是符合各自系统习惯的格式。\n\n### 总结\n- **作用**：自动转换换行符（CRLF <-> LF），避免跨平台提交时的误报修改。\n- **Windows 用户**：通常设为 `true`。\n- **Linux/Mac 用户**：通常设为 `false` 或 `input`。\n- **最佳实践**：结合 `.gitattributes` 使用，以实现更精细的行尾控制。",
+    "seconds": 30.43
+  },
+  "retrieval": {
+    "doc_total": 575,
+    "doc_kinds": {
+      "manual": 102,
+      "issue": 473
+    },
+    "chunk_total": 1574,
+    "chunk_kinds": {
+      "manual": 674,
+      "issue": 900
+    },
+    "chunk_size": 1000,
+    "chunk_overlap": 180,
+    "dim": 512,
+    "sample_chunk_id": "manual:08.2#0001",
+    "sample_chunk_head": "8.2 自定义 Git - Git 属性\n## Git 属性\n\n你也可以针对特定的路径配置某些设置项，这样 Git 就只对特定的子目录或子文件集运用它们。这些基于路径的设置项被称为 Git 属性，可以在你的目录下的 `.gitattributes` 文件内进行设置（通常是你的项目的根目录）。如果不想让这些属性文件与其它文件一同提交，你也可以在 `.git/info/attributes` 文件中进行设置。\n\n通过使用属性，你可以对项目中的文件或目录单独定义不同的合并策略，让 Git 知道怎样比较非文本文件，或者让 Git 在提交或检出前过滤内容。在本节，你将学习到一些能在自己的项目中用到的属性",
+    "query": "Windows 上 .gitattributes 设置了 * text=auto eol=lf，git status 显示 M 但 git diff 为空，换行符问题",
+    "candidate_k": 45,
+    "top_k": 5,
+    "cost_ms": 20.0,
+    "top5": [
+      {
+        "id": "manual:08.2",
+        "distance": 0.1949,
+        "location": "Pro Git 中文版 / 8.2 自定义 Git - Git 属性",
+        "title": "8.2 自定义 Git - Git 属性"
+      },
+      {
+        "id": "manual:02.2",
+        "distance": 0.2118,
+        "location": "Pro Git 中文版 / 2.2 Git 基础 - 记录每次更新到仓库",
+        "title": "2.2 Git 基础 - 记录每次更新到仓库"
+      },
+      {
+        "id": "issue:1199",
+        "distance": 0.2169,
+        "location": "git-for-windows/git / Issue #1199 / 报告正文",
+        "title": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share"
+      },
+      {
+        "id": "issue:2677",
+        "distance": 0.2172,
+        "location": "git-for-windows/git / Issue #2677 / 报告正文",
+        "title": "Git for Windows crash when I try to use git difftool -d on a file added with -N option"
+      },
+      {
+        "id": "issue:3409",
+        "distance": 0.2189,
+        "location": "git-for-windows/git / Issue #3409 / 报告正文",
+        "title": "Git apply can convert LF file into CRLF when .gitattributes file is a part of a patch"
+      }
+    ]
+  },
+  "issue_cases": {
+    "query": "git status shows modified files, git diff empty, git add nothing to commit, phantom modification, .gitattributes text=auto eol=lf, Windows, CRLF",
+    "candidates": [
+      {
+        "rank": 1,
+        "number": 6410,
+        "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+        "distance": 0.1256,
+        "state": "open",
+        "reported_version": "2.42.0.windows.2"
+      },
+      {
+        "rank": 2,
+        "number": 1199,
+        "title": "git difftool: 'warning: both files modified' for executable (mode 755) files on mounted linux share",
+        "distance": 0.1453,
+        "state": "closed",
+        "reported_version": "2.13.0.windows.1"
+      },
+      {
+        "rank": 3,
+        "number": 1437,
+        "title": "`git status` reports (non-existent) modifications after `git stash push`",
+        "distance": 0.1464,
+        "state": "closed",
+        "reported_version": "2.16.0.windows.2"
+      },
+      {
+        "rank": 4,
+        "number": 939,
+        "title": "Git status says that there are no changes after file rename",
+        "distance": 0.1507,
+        "state": "closed",
+        "reported_version": "2.10.1.windows.1"
+      },
+      {
+        "rank": 5,
+        "number": 2344,
+        "title": "Git does not notice my modified files",
+        "distance": 0.1525,
+        "state": "closed",
+        "reported_version": "2.23.0.windows.1"
+      }
+    ],
+    "top": {
+      "number": 6410,
+      "title": "`git status` reports phantom modifications for files under line-ending conversion because the size fast-path skips the clean filter — please re-evaluate this trade-off",
+      "url": "https://github.com/git-for-windows/git/issues/6410",
+      "reported_version": "2.42.0.windows.2",
+      "reported_os": "Windows 11 Pro (10.0.26200",
+      "metadata": {
+        "state": "open",
+        "created": "2026-09-13",
+        "snapshot": "2026-12-12",
+        "comments": 2,
+        "labels": [],
+        "body_kept": true
+      },
+      "notes_count": 2
+    }
+  },
+  "compare": {
+    "meta": {
+      "generated_at": "2026-12-24 22:02:19",
+      "collection": "git_corpus",
+      "chunks_in_store": 1574,
+      "chunk_size": 1000,
+      "chunk_overlap": 180,
+      "embedding_model": "models\\bge-small-zh-v1.5",
+      "vector_store_dir": "chroma_db",
+      "top_k": 5,
+      "candidate_k": 45,
+      "warmup_ms": 9.1,
+      "questions": 14
+    },
+    "summary": {
+      "baseline": {
+        "hit_at_5": 8,
+        "questions": 14,
+        "hit_rate": 0.5714,
+        "all_evidence": 7,
+        "avg_ms": 10.5
+      },
+      "improved": {
+        "hit_at_5": 11,
+        "questions": 14,
+        "hit_rate": 0.7857,
+        "all_evidence": 10,
+        "avg_ms": 15.2
+      }
+    },
+    "per_question": [
+      {
+        "id": "G01",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:08.1",
+          "manual:08.1",
+          "manual:03.6",
+          "manual:07.1",
+          "manual:07.5"
+        ],
+        "improved": [
+          "manual:08.1",
+          "manual:03.6",
+          "manual:07.1",
+          "manual:07.5",
+          "manual:05.2"
+        ]
+      },
+      {
+        "id": "G02",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "issue:5130",
+          "issue:5867",
+          "issue:5867",
+          "manual:08.1",
+          "manual:08.1"
+        ],
+        "improved": [
+          "manual:08.1",
+          "manual:07.5",
+          "manual:02.2",
+          "manual:07.8",
+          "manual:09.1"
+        ]
+      },
+      {
+        "id": "G03",
+        "kind": "manual",
+        "change": "miss→hit",
+        "baseline": [
+          "manual:02.2",
+          "manual:02.2",
+          "manual:07.2",
+          "manual:07.2",
+          "manual:02.2"
+        ],
+        "improved": [
+          "manual:02.2",
+          "manual:07.2",
+          "manual:02.4",
+          "manual:A3-5",
+          "manual:07.7"
+        ]
+      },
+      {
+        "id": "G04",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:07.7",
+          "manual:07.7",
+          "manual:07.7",
+          "manual:02.4",
+          "manual:02.4"
+        ],
+        "improved": [
+          "manual:07.7",
+          "manual:02.4",
+          "manual:09.1",
+          "manual:09.2",
+          "manual:02.2"
+        ]
+      },
+      {
+        "id": "G05",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:03.6",
+          "manual:03.6",
+          "manual:03.6",
+          "manual:03.6",
+          "manual:03.6"
+        ],
+        "improved": [
+          "manual:03.6",
+          "manual:A3-10",
+          "manual:07.6",
+          "manual:07.8",
+          "manual:A3-6"
+        ]
+      },
+      {
+        "id": "G06",
+        "kind": "manual",
+        "change": "保持未命中",
+        "baseline": [
+          "manual:07.7",
+          "manual:02.6",
+          "manual:07.8",
+          "manual:06.5",
+          "manual:06.3"
+        ],
+        "improved": [
+          "manual:07.7",
+          "manual:02.6",
+          "manual:07.8",
+          "manual:06.5",
+          "manual:06.3"
+        ]
+      },
+      {
+        "id": "G07",
+        "kind": "manual",
+        "change": "保持未命中",
+        "baseline": [
+          "manual:03.2",
+          "manual:10.7",
+          "manual:07.13",
+          "manual:A3-10",
+          "manual:03.6"
+        ],
+        "improved": [
+          "manual:03.2",
+          "manual:10.7",
+          "manual:07.13",
+          "manual:A3-10",
+          "manual:03.6"
+        ]
+      },
+      {
+        "id": "G08",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:07.11",
+          "manual:07.11",
+          "manual:07.11",
+          "manual:07.11",
+          "manual:07.11"
+        ],
+        "improved": [
+          "manual:07.11",
+          "manual:07.8",
+          "manual:02.2",
+          "manual:10.2",
+          "manual:A3-4"
+        ]
+      },
+      {
+        "id": "G09",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:10.3",
+          "manual:02.6",
+          "manual:05.3",
+          "manual:02.6",
+          "manual:A3-6"
+        ],
+        "improved": [
+          "manual:10.3",
+          "manual:02.6",
+          "manual:05.3",
+          "manual:A3-6",
+          "manual:09.1"
+        ]
+      },
+      {
+        "id": "G10",
+        "kind": "manual",
+        "change": "保持命中",
+        "baseline": [
+          "manual:08.2",
+          "manual:02.2",
+          "manual:08.2",
+          "manual:08.1",
+          "manual:02.2"
+        ],
+        "improved": [
+          "manual:08.2",
+          "manual:02.2",
+          "manual:08.1",
+          "manual:09.1",
+          "manual:10.7"
+        ]
+      },
+      {
+        "id": "G11",
+        "kind": "issue",
+        "change": "miss→hit",
+        "baseline": [
+          "manual:02.2",
+          "manual:06.3",
+          "manual:09.1",
+          "manual:02.2",
+          "manual:02.2"
+        ],
+        "improved": [
+          "issue:1437",
+          "issue:4404",
+          "issue:6410",
+          "issue:2197",
+          "issue:4530"
+        ]
+      },
+      {
+        "id": "G12",
+        "kind": "issue",
+        "change": "保持未命中",
+        "baseline": [
+          "issue:1242",
+          "manual:03.1",
+          "manual:06.2",
+          "manual:03.1",
+          "manual:03.2"
+        ],
+        "improved": [
+          "issue:1242",
+          "issue:4530",
+          "issue:418",
+          "issue:2038",
+          "issue:4744"
+        ]
+      },
+      {
+        "id": "G13",
+        "kind": "issue",
+        "change": "miss→hit",
+        "baseline": [
+          "issue:1993",
+          "issue:2038",
+          "issue:2760",
+          "manual:A3-5",
+          "manual:07.8"
+        ],
+        "improved": [
+          "issue:1993",
+          "issue:2038",
+          "issue:2760",
+          "issue:4530",
+          "issue:3559"
+        ]
+      },
+      {
+        "id": "G14",
+        "kind": "issue",
+        "change": "保持命中",
+        "baseline": [
+          "issue:418",
+          "issue:2197",
+          "issue:2197",
+          "issue:2038",
+          "issue:1993"
+        ],
+        "improved": [
+          "issue:418",
+          "issue:2197",
+          "issue:2038",
+          "issue:1993",
+          "issue:2760"
+        ]
+      }
+    ]
+  },
+  "index": {
+    "dir": "chroma_db",
+    "collection": "git_corpus",
+    "count": 1574,
+    "dim": 512,
+    "meta": {
+      "hnsw:space": "cosine"
+    },
+    "reload_top5": [
+      [
+        "manual:02.2",
+        0.2275
+      ],
+      [
+        "manual:08.2",
+        0.2331
+      ],
+      [
+        "manual:02.4",
+        0.2481
+      ],
+      [
+        "manual:08.1",
+        0.2508
+      ],
+      [
+        "manual:09.1",
+        0.2558
+      ]
+    ]
+  },
+  "agent": {
+    "health": {
+      "status": "ok",
+      "model": "qwen3.5:9b",
+      "api_base": "http://127.0.0.1:8081/v1",
+      "collection": "git_corpus",
+      "chroma_exists": true,
+      "images": 188
+    },
+    "round1": {
+      "finish_reason": "direct",
+      "answer": "请补充以下关键信息：\n1. Git 版本（`git --version`）\n2. 操作系统具体版本（如 Windows 10/11，或 WSL）\n3. 仓库的 `.gitattributes` 文件内容（特别是关于 `*.py` 文件的设置）\n4. 当前工作目录中这些 `.py` 文件的实际换行符类型（CRLF 还是 LF）"
+    },
+    "round2": {
+      "finish_reason": "answered",
+      "rounds": 2,
+      "tools": [
+        "search_docs",
+        "search_docs",
+        "find_cases",
+        "get_issue"
+      ],
+      "sources": {
+        "S1": "manual:08.2",
+        "S2": "manual:08.1",
+        "S3": "issue:2462"
+      },
+      "answer": "本次现象：在 Windows 环境下，配合 `.gitattributes` 的 `text=auto eol=lf` 配置，`git status` 显示文件被修改但 `git diff` 无差异。\n文档依据：手册指出 Git 可通过 `core.autocrlf` 控制换行符转换，而 `.gitattributes` 中的 `eol` 属性用于指定特定文件的换行符类型 [S2]。\n历史报告：Issue #2462 记录了 Windows 用户在设置 `core.autocrlf=false` 且仓库文件存在混合换行符（LF/CRLF）时出现类似“幽灵修改”的现象，该问题在版本 2.24.1.windows.2 上被报告并最终关闭 [S3]。\n待确认事项：需核对当前环境中 `core.autocrlf` 的具体配置值以及受影响文件通过 `git ls-files --eol` 显示的索引与工作树换行符状态。"
+    }
+  },
+  "manifest": {
+    "missing": [],
+    "zip_example": "202441011027陈智雄项目期末考试.zip",
+    "inner_items": [
+      "期末试卷及答题纸.docx",
+      "源码.zip",
+      "系统使用说明书.docx",
+      "演示视频.mp4",
+      "截图与日志/"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-12-24 21:51:01",
+  "project": "git-for-windows/git  https://github.com/git-for-windows/git",
+  "api_base": "http://127.0.0.1:8081/v1",
+  "model": "qwen3.5:9b",
+  "params": {
+    "temperature": 0,
+    "timeout": 300,
+    "reasoning_effort": "none"
+  },
+  "prompt": "用一句话说明 Git 中 core.autocrlf 的作用。",
+  "reply": "`core.autocrlf` 用于控制 Git 在提交时是否自动将行尾符从 CRLF（Windows）转换为 LF（Unix），或在检出时反向转换，以解决跨平台文件换行符不一致的问题。",
+  "elapsed_s": 1.75
+}
