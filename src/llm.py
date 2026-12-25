@@ -27,9 +27,9 @@ def get_llm(**kwargs) -> ChatOpenAI:
 if __name__ == "__main__":
 
     llm = get_llm(streaming=True)
-    print("流式回复: ", end="", flush=True)
+    print("流式回复: \n", end="", flush=True)
     n = 0
-    for chunk in llm.stream("用三句话说明 git 换行符问题"):
+    for chunk in llm.stream("用一句话说明 Git 中 core.autocrlf 的作用"):
         if chunk.content:
             print(chunk.content, end="", flush=True)
             n += 1
